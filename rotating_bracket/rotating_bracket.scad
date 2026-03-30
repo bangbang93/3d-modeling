@@ -78,10 +78,18 @@ module base() {
 // ------------------------------------------------------------
 // 中心轴
 //   纯圆柱销，与底座一体，旋转杆套在其上
-//   压扣盖从顶端压入固定旋转杆
-// ------------------------------------------------------------
+//   顶端削尖（圆锥倒角），便于压扣盖插入
 module center_shaft() {
-    cylinder(d = center_shaft_d, h = center_shaft_h);
+    taper_h = 2;  // 削尖锥形段高度
+    
+    union() {
+        // 主圆柱
+        cylinder(d = center_shaft_d, h = center_shaft_h - taper_h);
+        // 顶端圆锥倒角（削尖导引）
+        translate([0, 0, center_shaft_h - taper_h])
+            cylinder(d1 = center_shaft_d, d2 = center_shaft_d * 0.5,
+                     h = taper_h);
+    }
 }
 
 // ------------------------------------------------------------
