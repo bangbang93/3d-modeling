@@ -25,7 +25,7 @@ limit_rod_h  = 10;      // mm  限位杆高度（与 hub 齐平即可）
 
 // 配合参数
 bore_clearance = 0.2;   // mm  轴孔旋转间隙（单边）
-cap_press_fit  = 0.25;  // mm  压扣盖过盈量（单边，压紧用）
+cap_press_fit  = 0.1;  // mm  压扣盖过盈量（单边，压紧用）
 cap_h          = 3;     // mm  压扣盖厚度
 $fn            = 64;
 
